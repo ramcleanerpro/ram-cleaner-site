@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAM Cleaner PRO by defected2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: #0a0a0a;
+            padding: 20px 0;
+            border-bottom: 2px solid #00ff00;
+            box-shadow: 0 2px 10px rgba(0, 255, 0, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #00ff00;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        }
+
+        .author {
+            color: #00ffff;
+            font-size: 18px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #00ff00;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #cccccc;
+            margin-bottom: 30px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #000;
+            background: #00ff00;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            background: #00dd00;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.8);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: #00ff00;
+            margin-bottom: 40px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 25px;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: #00ff00;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 255, 0, 0.2);
+        }
+
+        .feature-card h3 {
+            color: #00ff00;
+            font-size: 24px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            color: #ddd;
+            border-bottom: 1px solid #2d2d2d;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list li::before {
+            content: "✅ ";
+            color: #00ff00;
+            margin-right: 8px;
+        }
+
+        /* Third Party Section */
+        .third-party {
+            padding: 60px 0;
+            background: #0f0f0f;
+        }
+
+        .third-party-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .third-party-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .third-party-card h4 {
+            color: #00ffff;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .third-party-card p {
+            color: #aaa;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .third-party-link {
+            display: inline-block;
+            padding: 8px 20px;
+            background: #333;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .third-party-link:hover {
+            background: #00ff00;
+            color: #000;
+        }
+
+        /* System Requirements */
+        .requirements {
+            padding: 60px 0;
+        }
+
+        .req-box {
+            background: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .req-box ul {
+            list-style: none;
+        }
+
+        .req-box li {
+            padding: 10px 0;
+            color: #ddd;
+            border-bottom: 1px solid #2d2d2d;
+        }
+
+        .req-box li:last-child {
+            border-bottom: none;
+        }
+
+        .req-box li::before {
+            content: "⚡ ";
+            color: #00ff00;
+            margin-right: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            color: #666;
+        }
+
+        .footer-content a {
+            color: #00ff00;
+            text-decoration: none;
+        }
+
+        .footer-content a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">RAM CLEANER PRO</div>
+            <div class="author">by defected2</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>RAM CLEANER PRO</h1>
+            <p>Профессиональный инструмент для очистки и оптимизации Windows</p>
+            <a href="#" class="download-btn" onclick="alert('Скачать RAM Cleaner PRO (EXE)')">📥 СКАЧАТЬ v8.0</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">⚡ ВСЕ ФУНКЦИИ ПРОГРАММЫ</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>📊 ХАРАКТЕРИСТИКИ ПК</h3>
+                    <ul class="feature-list">
+                        <li>Процессор (модель, ядра, частота)</li>
+                        <li>Оперативная память (всего/свободно)</li>
+                        <li>Видеокарта (модель, память)</li>
+                        <li>Диск C: тип, занято/свободно</li>
+                        <li>Сетевой адаптер</li>
+                        <li>Статус Defender</li>
+                        <li>Версия Windows</li>
+                        <li>Время работы системы</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🧹 ОЧИСТКА</h3>
+                    <ul class="feature-list">
+                        <li>Quick Clean (резервная память)</li>
+                        <li>Full Clean (RAM + DNS + Temp)</li>
+                        <li>Очистка браузеров</li>
+                        <li>Очистка корзины</li>
+                        <li>Очистка папки Downloads</li>
+                        <li>Удаление .log файлов</li>
+                        <li>Удаление .tmp файлов</li>
+                        <li>Очистка Prefetch</li>
+                        <li>Очистка диска (cleanmgr)</li>
+                        <li>Информация о памяти</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🪟 ИНСТРУМЕНТЫ WINDOWS</h3>
+                    <ul class="feature-list">
+                        <li>MRT (защита от вредоносных)</li>
+                        <li>Диспетчер задач</li>
+                        <li>Сведения о системе</li>
+                        <li>Проверка диска (CHKDSK)</li>
+                        <li>Дефрагментация</li>
+                        <li>Настройка системы (msconfig)</li>
+                        <li>Редактор реестра</li>
+                        <li>Командная строка</li>
+                        <li>PowerShell</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="third-party">
+        <div class="container">
+            <h2 class="section-title">🔧 СТОРОННИЕ ПРОГРАММЫ</h2>
+            <p style="text-align: center; color: #aaa; margin-bottom: 20px;">Поддержка популярных утилит (если есть в папке)</p>
+            <div class="third-party-grid">
+                <div class="third-party-card">
+                    <h4>🔓 SIMPLE UNLOCKER</h4>
+                    <p>Снятие ограничений Windows, управление службами и процессами</p>
+                    <a href="https://simpleunlocker.ds1nc.ru/" target="_blank" class="third-party-link">Скачать</a>
+                </div>
+                <div class="third-party-card">
+                    <h4>📂 EXPLORER++</h4>
+                    <p>Альтернативный проводник с вкладками и расширенными функциями</p>
+                    <a href="https://explorerplusplus.com" target="_blank" class="third-party-link">Скачать</a>
+                </div>
+                <div class="third-party-card">
+                    <h4>🔧 PROCESS HACKER</h4>
+                    <p>Продвинутый диспетчер задач и мониторинг процессов</p>
+                    <a href="https://processhacker.sourceforge.io/downloads.php" target="_blank" class="third-party-link">Скачать</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="requirements">
+        <div class="container">
+            <h2 class="section-title">⚙️ СИСТЕМНЫЕ ТРЕБОВАНИЯ</h2>
+            <div class="req-box">
+                <ul>
+                    <li>Windows 10 / Windows 11 (64-bit)</li>
+                    <li>Права администратора</li>
+                    <li>Файл EmptyStandbyList.exe в папке System32 или рядом с программой</li>
+                    <li>.NET Framework 4.5 или выше</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2025 RAM Cleaner PRO | Разработчик: <a href="#">@defected2</a></p>
+                <p style="margin-top: 10px; font-size: 14px;">Версия 8.0 | Все права защищены</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
